@@ -375,3 +375,19 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Leaving keeps the escape: "Reprendre" continues at the same room, same riddle, same time.
 - Notebook: success rate per riddle family.
 - Sync: wins and records merged from both devices (max wins and stars, best time); an older device keeps the escape data.
+
+## v0.27.0 (29/11/2026)
+
+**Île de la Lecture: books, comics, gods and the refuge** (spec: lexiterra-lecture-spec).
+- New island at the bottom of the map (the map is 220 px taller) and a "Lecture" button on the home screen. Open from the start.
+- 3 public-domain classics rewritten in CM1 French: Les Malheurs de Sophie (Facile, 6 chapters), Le Livre de la jungle (Moyen, 7 chapters), Le Tour du monde en 80 jours (Difficile, 8 chapters). Up to 6 glossary words per chapter, shown on tap.
+- 2 comic series drawn in the game (SVG panels with speech bubbles): Les ruses de Renard (Roman de Renard, 4 episodes) and Fables en cases (La Fontaine, 4 fables).
+- Reading guard: the "J'ai fini de lire" button works only after scrolling to the end and a minimum time (300 words a minute; 4 s a panel for comics). Font size A− / A+ (16 to 28 px), kept per child.
+- Questions after each chapter: comprehension and inference MCQ, options shuffled. "Relire" opens the text; the question then gives 1 wisdom instead of 3. After a wrong answer, the passage that holds the answer is shown.
+- A chapter is validated with at least half the answers right on the first try; otherwise the child rereads it (half the minimum time) and tries again. Stars: 3 for a perfect chapter, 2 for 75 %.
+- Wisdom 🦉: 3 per right first answer (1 if reread), +5 per new chapter, +3 for the first 3 stars, +20 per book or series finished. Replaying a perfect chapter gives a third of the question wisdom.
+- Gods: one per book (Malicette, Sylvarion, Chronaute), unlocked with a full-screen scene. In the Temple, each god gives +5 wisdom a day (up to 3 days kept; a clock moved back gives nothing). Badge Grimoire after the 3 gods, outside the Gribouille count.
+- Refuge: 8 Petits Lettrés to adopt (30 wisdom, then +10 each). A finished comic series gives a free adoption ticket. Each creature learns 6 tricks (10 to 40 wisdom) through a timing mini-game; tapping it plays a trick. A favourite shows in the corner of the home screen. Gods and Petits Lettrés never join the team, the tournament or the wild encounters.
+- Leaving keeps the reading: same scroll position, or same question with the same order of options.
+- Notebook: reading card (chapters, first-try rates for comprehension and inference, wisdom, gods and pets). Codex: hints for the new creatures.
+- Sync: chapters, finished books, gods, tickets and tricks merged from both devices; pets merged by species; the wisdom balance follows the newest profile, like the coins.
