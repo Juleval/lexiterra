@@ -331,3 +331,13 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 ## v0.24.1 (29/11/2026)
 
 **Fix: the vintage mode could not be stopped.** Stopping the vintage window from the adult profile changed every child profile, but not their date; at the next sync, a child profile that had been played more recently on another device brought the old window back. The sync merge now keeps the latest version of the vintage window (set, changed or stopped), whatever profile is newer. The adult card also has a direct "⏹️ Arrêter le mode vintage" button while the window is programmed or running.
+
+## v0.25.0 (29/11/2026)
+
+**Stages 4 and 5: Champion and Grand Maître.**
+
+- For the creatures at stage 3 of a 3-stage line (not the 2-stage lines, legendaries or creatures of the day). Stage 4 "Champion": 1 000 XP and the CM2 programme of the creature's subject done (the "Préparation CM2" zones of the subject when it has some: French via the Volcan des Verbes, history, geography; otherwise every badge of the subject: maths = Mines de Cristal, Forge d'Acier, Île des Priorités and Comptoir de Numéria; music, English, sciences, EMC = their badge). Stage 5 "Grand Maître": 3 000 XP and the 6e programme, locked until the 6e content exists (`SIXIEME=false`).
+- Same creature drawn with wings, a coloured halo and a medal (golden halo and star for stage 5); name "<species> Champion" / "<species> Grand Maître"; the XP bar of the team page explains what is still needed. Pure prestige in fights.
+- Hugs on the nap island: each napping Champion gives +1 XP per hour to every other napping creature (+2 for a Grand Maître); the nap page says it.
+- Stored as species keys `<species>#4` and `<species>#5`; the sync merge and the duplicate cleaning treat all stages of a creature as the same one and keep the highest stage.
+- Fix: the adult card "Mode vintage 1985" only looked at the first child profile; when the window was stored on another child (profile created on another device), the card said "Programmer" and offered no way to stop it. It now looks at every child profile (most recent window first), and "Arrêter" stops it for all.
