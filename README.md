@@ -264,3 +264,24 @@ Atelier des Plumes: **how to hold the Pencil**.
 - **What's new page** (🆕), open from the map and from the profile picker, with no code. A red dot shows on each profile until it has been opened.
 - **Fix**: the Brume creature shared its key with the Ombre one (Brumichon), so a pronoun capture could give an English creature. The Brume one is now Brumouille; saved Brumichon creatures, which all behaved as the Brume one, become Brumouille (nickname and XP kept).
 - Progress already made is kept: new data is added inside each profile, nothing existing is rewritten.
+
+## v0.19.1 (29/11/2026)
+
+**More mental-calculation combinations: 199 → 634 facts.**
+
+- Additions and multiplications: every pair from 0 to 12 (91 each, was 36).
+- Subtractions: every "a − b" whose number taken away and result go from 0 to 12 (169, was 36).
+- Divisions: divisors 1 to 12, quotients 0 to 12 (156, was 64).
+- Complements: every complement to 100 (37 + … = 100), not only the tens, and the 50s for 1,000 (127, was 27).
+- The keys are the same as the parents' grids (0 to 12), so the new facts show in the stats. The drill level still counts only the 108 base facts, so it does not drop.
+- Very easy facts (× 0, × 1, + 0, − 0, ÷ 1, a − a, 0 ÷ n) come up four times less often.
+
+## v0.20.0 (29/11/2026)
+
+**Vintage 1985 mode.**
+
+- Adult settings > "🕰️ Mode vintage 1985": start (date and time, or "Maintenant") and duration (24 h, 48 h, 3 days, 1 week), for every child; "Arrêter" ends it. Stored in each child profile, so it syncs like the festivals.
+- During the window: exercise-book look (Seyès lines, purple ink, blackboard buttons, sepia map, red-pen corrections), a banner on the map page, and the island "École de 1985".
+- Five rooms of 10 questions, only on what was in the cours moyen programme of 15 May 1985 and is no longer in today's CM1/CM2 programme: French (passive voice, propositions, relative/interrogative/indefinite pronouns, present conditional, imperative and subjunctive, croire/rendre/tenir/recevoir/vivre, recitation of La Fontaine and Hugo), maths (règle de trois, circle perimeter, disc area, cuboid volume with a formulary, ares/hectares/centiares, hectolitres/décalitres, translation and rotation), history-geography (dates and figures the game does not ask yet, climate zones, imports and exports), civics (1789 and 1948 declarations, Constitution, commune/canton/département/région, P.T.T., S.N.C.F., road safety), sciences and computing (astronomy, time zones, tides, energy, diodes and transistors, LOGO turtle programs).
+- Rewards: a "bon point" per correct answer, an image every 10 bons points (24 images, "Mon album 1985", kept after the window), XP for the companion. Bons points do not give coins.
+- Vintage answers are not counted in the maths statistics.
