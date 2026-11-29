@@ -341,3 +341,7 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Hugs on the nap island: each napping Champion gives +1 XP per hour to every other napping creature (+2 for a Grand Maître); the nap page says it.
 - Stored as species keys `<species>#4` and `<species>#5`; the sync merge and the duplicate cleaning treat all stages of a creature as the same one and keep the highest stage.
 - Fix: the adult card "Mode vintage 1985" only looked at the first child profile; when the window was stored on another child (profile created on another device), the card said "Programmer" and offered no way to stop it. It now looks at every child profile (most recent window first), and "Arrêter" stops it for all.
+
+## v0.25.1 (29/11/2026)
+
+**Fix: silent letters.** Three pairs of the Grottes Muettes gave a family word in which the silent letter is not heard: sirop / siroter, loup / louveteau, tabac / tabatière. They are removed (69 pairs left). All remaining pairs were checked: the family word starts with the whole word (dent → dentiste), except banc → banquette, tronc → tronçon and paquet → empaqueter, where the letter is heard as "qu", "ç" or "t" and is kept on purpose.
