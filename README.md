@@ -361,3 +361,17 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - No red left: every other question is an "en bonne voie" one, the others yellow or not seen yet.
 - Green ones only when nothing else is left. The same calculation never comes twice in a row; very easy facts (× 0, × 1…) stay rare among the ones not seen yet.
 - Big calculations off the grid (2 to 4 digits, unlocked by the drill level): 15 % of the questions, half of them among the missed ones.
+
+## v0.26.0 (29/11/2026)
+
+**Île des Énigmes: escape games** (spec: lexiterra-enigmes-spec).
+- New island on the map (bottom left) and an "Énigmes" button on the home screen. Open from the start.
+- 6 scenarios (castle, pyramid, submarine, observatory, Passy-Express night train, Gribouille's lab). Each one opens after the previous one is won.
+- An escape has 4 rooms (CM1) or 5 rooms (expert, CM2). Each room is one riddle drawn at random from 21 families: 8 maths problem families, 7 logic families, 6 French families. Every riddle gives a hidden digit, with its rule shown in the room (units digit, number of letters, or digit on the right card).
+- Final padlock: an order clue engraved on the chest tells how to arrange the digits. After 2 wrong codes, the clue is highlighted.
+- Hints: 3 per riddle, 5, 10 and 15 coins. Without enough coins the hint is free, but the room gives no star. The answer is never shown.
+- Soft timer: never a loss. Under 8 min (CM1) or 10 min (expert), the treasure is 50 % bigger. Best time and stars kept per scenario.
+- Rewards: chest treasure (coins, berries, XP for the companion); a padlock creature per scenario (it evolves on the first expert win); every 3rd win, a rare treasure (the Clé d'or accessory the first time, then gold coins); Badge Cadenas after 4 different scenarios, which opens the expert versions. The badge does not count for the Gribouille Tower.
+- Leaving keeps the escape: "Reprendre" continues at the same room, same riddle, same time.
+- Notebook: success rate per riddle family.
+- Sync: wins and records merged from both devices (max wins and stars, best time); an older device keeps the escape data.
