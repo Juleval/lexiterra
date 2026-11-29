@@ -302,3 +302,13 @@ Atelier des Plumes: **how to hold the Pencil**.
 - loading or syncing a save keeps one creature per species (best XP, nickname and accessory kept; companion, team and nap slots remapped);
 - the merge matches creatures by species first, so a species unknown to one side is never duplicated again.
 Update every iPad and iPhone to this version: a device left on an old version keeps adding duplicates on its side (they are cleaned on the updated devices at each sync).
+
+## v0.22.0 (29/11/2026)
+
+**Enseignement moral et civique: the Île de la Cité.**
+
+- New island (boat tier 1, open from the start, below the evaluation island on the map, which is now 1930 units high), 4 zones and an arena, leader Juge Équité, "Badge Cocarde". Content from the EMC programme of 13 June 2024, CM1 (civisme and incivilités, democracy and the class council, equality in dignity, tolerance, fraternity, solidarity, empathy, digital civility) and CM2 (citizenship and nationality, duties, symbols of the Republic, the European Union, freedoms and fundamental rights within the law, Charter for the Environment, discriminations including racism, antisemitism, xenophobia, sexism, homophobia and LGBTphobia, harassment and the 3018, laïcité, belief, opinion and knowledge).
+- 110 bank questions, about one third of situations ("Que fais-tu si… ?" at school, in the street, online, with a short explanation), and 5 sorting questions (knowledge / opinion / belief, civil / incivil, right / duty, symbol or not, discrimination or not). Missed items come back first (`p.emc`). Zone ids q1 to q5 (c1 to c5 are the Numéria zones).
+- New type Blason (🛡️): 6 creatures in 2 lines and an 8th legendary, Marianix. EMC added to the Velodrome subjects.
+- The Badge Cocarde does not count for the Gribouille Tower, like the Badge Fiole.
+- Vintage 1985 civics room: questions now in today's programme removed (1789 and 1948 declarations, motto, tolerance, voting age, Parliament, government, judges, Palais-Bourbon, Élysée).
