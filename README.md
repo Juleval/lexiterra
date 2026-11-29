@@ -34,3 +34,233 @@ Upload the content of this folder, as is, to any static HTTPS host
 - To update the game, replace `index.html` and `version.txt` on the host. The iPad reloads the new build the next time the app comes to the foreground (never in the middle of an expedition).
 - The address is public: anyone who has it can play, but nobody can see your child's progress.
 - The world, the creatures and their drawings are original. No third-party characters, logos or images are used.
+
+## Sync between devices
+
+The game can sync the child's progress between several iPads and iPhones that use the same family code.
+The save is encrypted on the device (AES-256-GCM, key derived from the family code) before it is sent to a small relay
+(Cloudflare Worker + KV, code in `lexiterra-sync/worker.js`). The relay only stores the encrypted blob.
+The relay address (https://lexiterra-sync.juleval.workers.dev) is built into index.html; it can be changed per device in the adult settings (Synchronisation).
+
+## v0.3 and v0.4 (22/11/2026)
+
+- History and geography (Archipel du Temps, Île des Horizons), CM2 preparation zones, Gribouillard (11 badges).
+- English (Île de Brume): words, sentences, verbs, speaking bonus.
+- Maths statistics for subtraction, division and complements to 10, 100 and 1,000.
+- To update: replace index.html and version.txt only. Progress is kept.
+
+## v0.5 (22/11/2026)
+
+- Final sprint in every battle: 4 timed calculations; coins depend on speed and on the creature's stage.
+- Shop: berries, shield, experience candy, accessories for the creatures.
+- Natural English voice (Deepgram Aura-2 through Cloudflare Workers AI), with the iPad voice as fallback.
+
+## Natural English voice: update the relay (once, about 10 minutes)
+
+The game asks the relay for `/tts?v=<speaker>&t=<text>` and plays the MP3. Each text is generated once,
+then served from Cloudflare's cache and kept on the iPad. Without the steps below, the game simply keeps the iPad voice.
+
+1. Cloudflare dashboard > Workers & Pages > `lexiterra-sync` > Edit code: replace the code with `lexiterra-sync/worker.js`, then Deploy.
+2. Same worker > Settings > Bindings > Add > Workers AI. Variable name: `AI`. Save (the KV binding `SAVES` stays as it is).
+3. Check: open `https://lexiterra-sync.juleval.workers.dev/tts?v=asteria&t=Hello%20Edgar` in a browser. You should hear the voice.
+   "Workers AI binding "AI" is missing" means step 2 is not done.
+
+Cost: Aura-2 is billed $0.03 per 1,000 characters, counted against the Workers AI daily free allocation.
+The 178 words and the sentences of the game are a few thousand characters in total, so a few cents at most.
+The relay refuses texts longer than 200 characters and more than 600 new generations per day.
+
+## v0.6 (25/11/2026)
+
+- Île des Priorités (Maths): order of operations and brackets. 4 zones (no brackets, brackets, long calculations
+  and placing brackets, word problems) and an arena (Badge Parenthèse). New creature type Parenthèse
+  (Parenthon, Crochetor, Accoladon). Each correction shows the calculation step by step.
+- Maths statistics: a "Priorités de calcul" table, one line per kind of calculation.
+- Events calendar (adult settings > Calendrier des événements): a festival with a start date, a duration
+  (24 h, 48 h, 3 days, 1 week) and the zones it covers. During the festival, the child plays "festival tours"
+  that mix questions from those zones only. Options: coins ×2, "festival only" (other expeditions, the
+  tournament and the tower wait until the end), goal in tours (medal + 30 coins). Events are synced.
+- Times are those of the device that shows them: an event created at 18:00 in Singapore starts at 11:00 in Paris.
+
+## v0.7 (27/11/2026)
+
+- Coins have new uses. On every region page, a garden card at the bottom:
+  - seeds: flower (4 coins, grows in 1 expedition), tree (10 coins, 3 expeditions), apple tree (15 coins,
+    4 expeditions, then 1 berry per expedition on the island). 9 spots per island.
+  - each completed expedition on the island (or a festival tour that covers it) waters its garden.
+  - nature points of grown plants give a level: Île nue, Premières pousses, Prairie fleurie, Jardin, Bosquet,
+    Île verte. Reaching Île verte gives 20 coins once. Grown plants and buildings appear around the island on the map.
+  - buildings in 3 paid stages: house (10 + 15 + 20 coins, needs level 1; once finished, 1 coin per
+    expedition on the island) and school (15 + 20 + 30 coins, needs level 2; +10 % experience per stage on the island).
+- Île de la Sieste (bottom left of the map): the child puts a creature (not the companion) in a hammock.
+  It gains 2 experience points per hour of real time, up to 10 hours (20 points), collected when it wakes up.
+  A sleeping creature cannot be the companion or join the tournament team. Upgrades: second hammock
+  (20 coins), third hammock (35 coins), soft cushions (40 coins, 3 points per hour).
+- Gardens are synced (for each island, the richer garden wins). The nap island follows the latest save.
+
+## v0.8 (27/11/2026)
+
+- Boat, built part by part at the shipyard (home menu > Bateau). Each level has 3 parts paid separately:
+  - Radeau (5 + 5 + 5 coins): Archipel du Temps and Île des Horizons.
+  - Voilier (10 + 10 + 15 coins): Île de Brume and Île des Priorités.
+  - Trois-mâts (15 + 20 + 25 coins): Île au Trésor (a chest with 4 to 8 coins, sometimes a berry, once a day,
+    after the first expedition of the day), and each express crossing gives 1 coin.
+- The continent, Numéria and Île de l'Écho stay reachable with the ferry. The Île de la Sieste is always open.
+- No lost access: an island where the child has already played stays open, and an island covered by a current
+  festival is open too. Adult settings > "Bateau à construire pour les îles lointaines" switches the rule off.
+- The boat is synced (the most advanced one wins).
+
+## v0.9 (28/11/2026)
+
+Clearer maths progress charts for parents (📊 Maths de ...):
+
+- **Daily success** replaces the daily error rate, on a fixed 0 / 50 / 100 % axis. The number of questions is shown under each day; days with fewer than 20 questions are drawn as hollow dots. A dashed line shows the overall average, which is the figure in the header, weighted by questions.
+- **Success by family of exercises**: one small chart per family (tables and quick facts, calculation and numbers, measures and geometry, problems, order of operations). Recorded per day from this version on; earlier days only appear in the overall chart.
+- **Green facts over time**: under the times-table grid, a curve of how many facts of the 0 to 9 block are green (never missed, under 4 s on average), for ×, +, − and ÷. It only rises when learning happens. Recorded from this version on, today's value is computed live.
+- Data: `mdays[day].f[family] = {n, ok}` and `mdays[day].g = {x, +, -, /}`, synced with the existing per-day merge.
+
+## v0.10 (28/11/2026)
+
+Positive reinforcement for maths:
+
+- **Fact colours follow the last 3 answers**, no longer the all-time error rate, so a fact missed long ago can come back to green. Green: no miss and no slow answer among the last 3, quick on recent answers (moving average), and 3 answers in a row if it was ever missed. Red: at least 2 misses among the last 3. New "↗ on the way" mark: missed before, right since. The same rule applies to the order-of-operations table.
+- **Tamed calculations**: a fact that was missed and comes back to green is "tamed". The child sees a celebration banner with their creature and a chime, and the fact joins the "Calculs domptés" collection in the notebook.
+- **Catch-ups**: a right answer just after a miss (facts and order of operations) shows "Erreur rattrapée" and is counted per day and in total.
+- **Courage coins**: every 5 attempts at a calculation recently missed earn 1 coin, right or wrong.
+- **Faster than at first**: the notebook lists the facts with the biggest speed gain (first 3 answers vs. recent moving average).
+- **Weekly report**: every answer of the day counts as activity. On Monday the home screen offers last week's report: training days, questions, tamed facts, catch-ups. Medal by training days: bronze 2 days (5 coins), silver 4 (10), gold 6 (15). "Ma semaine" shows the current week and the medal collection.
+- Parents' maths stats show tamed facts and catch-ups. All new data is synced (union for tamed facts and medals, max for counters, per-day max for activity).
+
+## v0.11 (28/11/2026)
+
+Island weather:
+
+- Each island keeps its last 20 answers (`p.wx[land]`, a half-right answer counts as half an error). Weather appears from 10 answers: sun up to 20 % errors, clouds up to 35 %, rain up to 50 %, storm above 50 %.
+- **Storm**: while the island where the boat is has a storm, every other island is out of reach (map shows ⛈️, region view explains why, treasure island and festival rounds wait). The current island stays fully playable, and the nap island stays open.
+- The home screen shows the storm with an estimate of the right answers needed and a mission button: maths drill on Numéria and the Order of Operations island, word revision on the Word Continent, a region of the island elsewhere. Rain shows a gentle warning.
+- When the storm lifts: rainbow banner and +2 coins. Crossing quizzes do not count; word revision counts for the Word Continent, maths drill for the current maths island.
+- Adult setting "Météo des îles" turns it off; adults are never blocked.
+
+## v0.12 (28/11/2026)
+
+Family challenges (⚔️ Défis on the home menu):
+
+- **Same questions for everyone**: a challenge stores its 10 questions when it is created, so every player answers exactly the same ones. One try per player; score first, time breaks ties.
+- **Themes**: Calcul, Orthographe, Priorités, Anglais, Histoire-géo, Mélange (music is left out, its questions are not storable).
+- **Challenge someone**: pick a theme, pick one or more family profiles (other children or the adult profile), the creator plays first. The challenged player sees "X te défie" on the home screen. Final ranking once everyone has played.
+- **Daily challenge**: one per day, theme rotating through the week, created by the first family member who opens it; final at midnight.
+- **Rewards**: +2 coins for each challenge played, +3 coins for the winner (claimed from the results screen, once). Answers still count in the player's statistics but not in the island weather.
+- Results show the ranking, who is still to play, and the questions with answers once the challenge is final (or after playing the daily one).
+- Stored in `S.defis`, synced across devices (union by id, first try kept, claims kept), kept 14 days.
+
+## v0.13 (28/11/2026)
+
+Île des évaluations (bottom of the map):
+
+- Evaluations live in `lx/evals.js` (`EVALS`): title, subject, the lesson to learn (HTML) and the questions in the game format. They are written from photos of the lessons and shipped with a new build. One example is included ("Exemple : les tables de 7 et 8").
+- **Adult settings > Île des évaluations > Gérer**: select the evaluation each child must pass, and the score to reach (70, 80 by default, 90 or 100 %). Results per child are shown there.
+- **While the selected evaluation is not passed**, the child cannot enter any island, festival, challenge, tournament or the treasure island. The notebook, revisions, the nap island and the evaluation island stay open. The home screen shows the evaluation with "La leçon" and "Passer l'évaluation".
+- **Below the score**: the result lists the missed questions with answers and explanations; the child must do a revision session on them (missed questions, repeated when few, padded to 5) before retrying, as often as needed.
+- **Jewels**: emerald from the pass score, sapphire from 90 %, diamond at 100 %; a lower score never downgrades. "Mon coffre à bijoux" on the island shows the collection; past evaluations can be retaken to earn a better jewel.
+- Evaluation answers count in statistics but not in the weather. Selection and threshold sync at family level (latest change wins), results per child.
+
+## v0.13.1 (28/11/2026)
+
+- New evaluation "La monarchie : François Ier, la Renaissance et Henri IV" (history, from the class notebook): lesson sheet with the four parts, dates and key words; 30 questions with an explanation each, 20 drawn at random per attempt (`pick`).
+- Answer options of evaluation questions are shuffled on every attempt.
+
+## v0.13.2 (28/11/2026)
+
+- When selecting an evaluation for a child, the adult chooses **🔒 Bloquante** (must be passed before going on, as before) or **Sans blocage** (shown on the home screen with "Tu peux continuer à jouer", jewels as usual, nothing locked). The selected button shows the mode and removes the selection when tapped. Mode synced with the selection.
+
+## v0.14 (28/11/2026)
+
+Atelier des Plumes ✒️ (cursive handwriting with the Apple Pencil, bottom right of the map). Spec: `cursive-spec.md`.
+
+- 26 lowercase letters of French school cursive plus 4 warm-up gestures, in 5 zones (warm-up, round letters, looped letters, bridge letters, last letters). Zone n+1 opens when every letter of zone n has reached 2 stars on its own.
+- Each letter: watch (animated, start dot, arrows, stroke numbers), trace over the grey model ×3, write on my own ×2 at real notebook size (8 mm Seyès), then the model is overlaid and the child judges "Réussi" or "À refaire" (one extra try).
+- Scoring (`lx/cursive_geo.js`, unit tests `tests/cursive.test.js`): start point, direction, stroke order, shape (DTW), coverage, precision, largest gap; on my own, the writing is deslanted, scaled and moved onto the model, so any slant and size are accepted. 0 to 3 stars with one positive tip.
+- Left-handed mode (asked on the first visit, editable by the adult): tools on the right, model never under the hand, daily posture card, bar of t and crossing of x in any order and direction.
+- Only the Pencil writes (adult setting "Écrire au doigt"); adult setting "Grandes lignes" doubles the size.
+- Letter grid with state colours (last 3 attempts on my own), last ink of each letter, tamed letters, +1 coin per letter at 2 stars or more, activity counted in the weekly report. Synced (`curs` per letter, `ctamed`).
+
+## v0.14.1 (28/11/2026)
+
+- "Grandes lignes" is now on by default in the Atelier des Plumes (interline 4 mm, twice the notebook size), also on devices where it was saved as off. The adult can still turn it off to write at real notebook size.
+
+## v0.14.2 (28/11/2026)
+
+- Fix: "Quitter" did nothing during an evaluation, an evaluation revision or a family challenge (it tried to open a zone page that does not exist). It now goes back to the evaluation island, the challenges page, or the map for any other non-zone run.
+
+## v0.15 (28/11/2026)
+
+Atelier des Plumes, words:
+
+- **Words** are built from the letter models: each letter is joined from the previous exit to its entry (high joins after b, o, v, w), with accents (é è à ù â ê î ô û, tréma), cedilla and dots, bars and accents as separate marks. Allowed: lowercase words of 2 to 10 letters (no capitals, apostrophes, hyphens or œ).
+- New zones, open from the start: **Les liaisons** (bo, br, ve, vo, ou, os, wi, or, ol, oi) and **Mes mots** (4 words per session: the week's dictation list in `lx/cursive_words.js` first, then words he misspells in the game, then words of the Word Continent). Words: watch, trace once, write twice; +2 coins per word at 2 stars or more.
+- Word scoring: the pen may be lifted inside a word; short strokes near a dot, bar or accent are matched to it, in any order; the rest is compared with the joined line (DTW, coverage, precision, largest gap). Missing marks: "N'oublie pas les points, les barres et les accents !".
+- Letter models corrected: **c** (small loop at the top, as in the school model) and **q** (stem with a loop on the right, closing at the baseline). Arrows are spaced out on words.
+
+## v0.15.1 (28/11/2026)
+
+- Letters **c** and **q** redrawn after the Éducation nationale model: c starts at the top right with no entry stroke and no loop, turns left and stops just after the baseline; q makes the round, goes back up and comes straight down on the same line to two interlines below the baseline, then the pen is lifted.
+- In words, the pen is lifted before c and q and after q, as taught in class; word scoring compares all the pieces of the line.
+
+## v0.16 (28/11/2026)
+
+Curfew and adult lock (Réglages adulte > 🌙 Couvre-feu):
+
+- **Stop the game now** from the adult profile: until tomorrow morning (end time of the schedule, 7:30 by default), for 1 hour, or until lifted. Children see a night screen ("C'est l'heure du couvre-feu", end time) on every screen, including the profile choice; a game in progress is stopped and its time counted. Only "Profil adulte" with the code works.
+- **Daily schedule**: on/off with start and end times (overnight ranges allowed).
+- **Other iPads**: the curfew is synced; each iPad checks the relay every 45 s, even during a game, and stops within about a minute (sync must be on).
+- **Adult code asked again** after inactivity: 5 min by default, settable to 2, 5, 10, 15, 30 min or never. Reopening the app in adult mode after that delay also asks for the code.
+
+Cursive letters checked one by one against the official tracing descriptions:
+- Round letters **a, d, g, o** now start under the first interline at the top right and turn left (no entry stroke), like c and q.
+- **n, m** start under the first interline with bridges; **v, w** start with a small bridge; **x** is two strokes ")" then "(" ; **p** goes down, back up on the same line, then ends with a bridge.
+- In words the pen is lifted before a, c, d, g, o, q, x and after q. Word scoring: robust normalisation (percentile box, separate x/y scales), direction checked piece by piece, dots/bars/accents recognised by size.
+
+## v0.17 (28/11/2026)
+
+Words (`lx/words_more.js`, loaded between the shared word library and `data.js`):
+
+- **Class dictation words**: 113 words recovered from the past dictation lists (Wayang Kulit, Mon voisin Totoro, masques du Mali, palais du Maroc, le conte et les griots, le Sphinx de Gizeh). The words missed in a corrected dictation (musicien, précis, derrière, devant, lampe, ensemble, pièce) come back three times as often.
+- New zone **Sentier des Dictées** in the Vallée des Noms (before the arena): spoken dictation, missing letters and choice questions on these words. The Atelier des Plumes "Mes mots" zone uses them after the week's list and the misspelled words.
+- **Every word list doubled**: nouns for gender 26 → 52, adjectives 29 → 58, verbs 53 → 103 (regular -er and -ir verbs, plus 8 irregular verbs with full tables: lire, écrire, mettre, courir, dormir, devoir, savoir, boire), plurals 44 → 88, invariable words 54 → 104, synonyms 15 → 30, antonyms 14 → 28, word families 16 → 32, prefixes and suffixes 15 → 30, adverbs in -ment 32 → 64, manner adverbs 16 → 32, feminine adjectives 40 → 80 (written feminines 18 → 36), animal adjectives 14 → 28, silent letters 36 → 72, -é / -ée / -té words 40 → 80, animals 14 → 28, pronoun sentences 12 → 24, leur / leurs 14 → 28, quel / qu'elle 12 → 24.
+- Checked: 3 750 generated questions over the 25 word zones with no empty or broken answer; conjugations of the new verbs checked in all four tenses.
+
+## v0.18 (28/11/2026)
+
+English (`lx/en_more.js`, loaded right after `en_data.js`): every list tripled, CM1 level (A1).
+
+- **Words 178 → 539**: more greetings, numbers to 1000 and ordinals, colours, classroom commands, family, animals (14 → 42), body, feelings, school subjects and objects, the 12 months and the 4 seasons, telling the time, weather, routines, food (18 → 48), kitchen, recipe verbs, home, town, hobbies and instruments, action verbs.
+- **Three new themes**: Clothes (Clock Town island), Transport and Nature (Home Hill island). They show in the English stats grid.
+- **Sentences to put in order 38 → 114**, **grammar gaps 42 → 132** (to be, have got, a / an, plurals with irregular ones, present simple -s / -es, in / on / at for time, wearing, like / don't like, can / can't, there is / are, prepositions incl. behind, in front of, between, possessives, bigger / faster), **negatives 6 → 20**.
+- Words without a clear picture are asked from the French word. No new picture repeats an existing one, and no two words share the same French translation.
+- Progress already made is kept (words are stored by name, sentences and grammar by position, new ones are added at the end).
+
+## v0.18.1 (28/11/2026)
+
+Atelier des Plumes: **how to hold the Pencil**.
+
+- New page **✋ Bien tenir mon Pencil** (button on the atelier home, green until it has been read once), adapted to the writing hand, with three small drawings: the grip (thumb and index pinch, Pencil resting on the middle finger, about 3 cm from the tip for a left-hander, 2 cm for a right-hander), the iPad position (turned clockwise and placed left of the body for a left-hander, the mirror for a right-hander), and the hand under the writing line with a straight wrist (the hooked hand above the line is shown as the thing to avoid). Plus: the other hand holds the iPad, palm may rest on the screen, sitting posture, and sitting to the left of a right-handed neighbour.
+- The reminder at the start of a session now shows for both hands (once a day) with a "Voir les conseils" link; "C'est compris !" or "Retour" goes back to the session where it was.
+
+## v0.18.2 (28/11/2026)
+
+**iPhone layout.** On a phone the question card was squeezed into the space left by the scene and the keyboard: its text overflowed above it (over the creatures) and the answer box covered the first keyboard row. Now, on screens up to 600 px wide or up to 520 px high, nothing is squeezed: the scene is compact (smaller creatures, banner and names), the question card takes its natural height, the big word line shrinks to fit the width, the answer box fills the card width, and the keyboard keys are a little smaller (44 px). On an iPhone in portrait the whole question and keyboard now fit on one screen; in landscape the page scrolls. The iPad layout is unchanged.
+
+## v0.18.3 (28/11/2026)
+
+**Plural of nouns in generated questions.** "Accorde l'adjectif", "Écris au pluriel" and "Quels sont le genre et le nombre ?" built the plural by adding an -s, which gave "des palaiss", "des maraiss". They now use the shared `nPl()` rule: nouns ending in -s, -x or -z do not change (palais, marais), -eau/-au/-eu take -x (château → châteaux), -al → -aux (canal → canaux) except bal, festival, carnaval…, the 7 nouns in -ou that take -x, and œil → yeux, ciel → cieux, travail → travaux. Checked over all generated questions: no doubled ending left.
+
+## v0.19.0 (29/11/2026)
+
+**Fun pack.**
+
+- **Codex secrets**: every creature has a "💡 Le savais-tu ?" fact linked to the subject of its type (spelling trap, number, measure, note, date, place, English word), shown once caught and read aloud with 🔊. Creatures already caught show it at once.
+- **6 legendary creatures**, one per subject (Grammaurore, Infinitor, Harmonyx, Pharaonis, Méridion, Royalbion). 10 correct answers in a row during an expedition or a festival tour of that subject bring one; 5 correct answers without a mistake catch it, the first mistake makes it fly away. At most one encounter per subject per day; a caught legendary never comes back. Gold halo and crown in the Codex.
+- **Daily event**: each day one open island gives double XP on its expeditions, and a creature of the day hides in its tall grass (7 creatures, one per weekday). The island is the same on every device for a profile and stays the same all day. Hidden during a "festival only" event.
+- **Velodrome** (new island on the map and menu button): choose a subject, then one of 5 stages up to "L'arrivée à Passy". Each correct answer = 1 km out of 12, a mistake = a 3 s puncture. Three rivals (Tadéo le Grimpeur, Rocco Sprint, Pépin des Cols) ride at a fixed speed; 1st place unlocks the next stage. Coins 5/3/1, records per subject and stage. Maths races use the weak and slow facts first, like the boat.
+- **What's new page** (🆕), open from the map and from the profile picker, with no code. A red dot shows on each profile until it has been opened.
+- **Fix**: the Brume creature shared its key with the Ombre one (Brumichon), so a pronoun capture could give an English creature. The Brume one is now Brumouille; saved Brumichon creatures, which all behaved as the Brume one, become Brumouille (nickname and XP kept).
+- Progress already made is kept: new data is added inside each profile, nothing existing is rewritten.
