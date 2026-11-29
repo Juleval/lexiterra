@@ -391,3 +391,14 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Leaving keeps the reading: same scroll position, or same question with the same order of options.
 - Notebook: reading card (chapters, first-try rates for comprehension and inference, wisdom, gods and pets). Codex: hints for the new creatures.
 - Sync: chapters, finished books, gods, tickets and tricks merged from both devices; pets merged by species; the wisdom balance follows the newest profile, like the coins.
+
+## v0.28.0 (29/11/2026)
+
+**Active evaluations until 80 %** (spec: lexiterra-eval-active-spec).
+- New third mode in the parents' evaluation settings: "Active jusqu'à 80 %", next to "Bloquante" and "Sans blocage" (both unchanged).
+- The child must take the evaluation before his next round. Under the threshold, the results show the score per lesson part, the errors and a "Relire" button per weak part.
+- Lesson parts: explicit `parts`, or the `<h3>` sections of the lesson (names from `pn`), or one part "Toute la leçon". Every question has a `pt`. Tables 7/8: 2 parts; Monarchie: 6 parts (François Ier, Renaissance, guerres de Religion, Henri IV, dates, mots).
+- Round gate: expeditions, crossings, festival, défis, tournament, Gribouille, Tour de France, Plumes, Treasure tower, drill, Énigmes rooms, Lecture chapters and comics, training, hammock, shop. In review, the round starts with 2 or 3 questions (3 with 2+ weak parts) on the weak parts, missed questions first, no repeat of the previous sheet; then the requested round resumes by itself.
+- Wrong review answer: the right answer, the explanation and the lesson passage of that part. A sheet without error gives 1 coin.
+- A part is acquired with at least 3 of its last 5 review answers and the pass threshold reached. All parts acquired: the evaluation must be retaken before the next round; a failed retake starts a new cycle.
+- Leaving an evaluation in progress: 10 minutes to restart it (banner with the time left), then the game is locked (only the evaluation, its lesson, the profile switch and the adult screens). A restart begins at question 1 with a new draw. The countdown uses the last answer time, so it survives a reload.
