@@ -285,3 +285,20 @@ Atelier des Plumes: **how to hold the Pencil**.
 - Five rooms of 10 questions, only on what was in the cours moyen programme of 15 May 1985 and is no longer in today's CM1/CM2 programme: French (passive voice, propositions, relative/interrogative/indefinite pronouns, present conditional, imperative and subjunctive, croire/rendre/tenir/recevoir/vivre, recitation of La Fontaine and Hugo), maths (règle de trois, circle perimeter, disc area, cuboid volume with a formulary, ares/hectares/centiares, hectolitres/décalitres, translation and rotation), history-geography (dates and figures the game does not ask yet, climate zones, imports and exports), civics (1789 and 1948 declarations, Constitution, commune/canton/département/région, P.T.T., S.N.C.F., road safety), sciences and computing (astronomy, time zones, tides, energy, diodes and transistors, LOGO turtle programs).
 - Rewards: a "bon point" per correct answer, an image every 10 bons points (24 images, "Mon album 1985", kept after the window), XP for the companion. Bons points do not give coins.
 - Vintage answers are not counted in the maths statistics.
+
+## v0.21.0 (29/11/2026)
+
+**Sciences et technologie: the Île des Savants.**
+
+- New island (history-geography rules: reached by boat, tier 1), 4 zones and an arena, leader Docteure Fiole, "Badge Fiole". Content from the CM1/CM2 column of the cycle 3 programme (2023 version) only: matter and energy (states and changes of state, materials, mixtures, masses, movement and point of view, forms of energy, light and shadows, Moon phases, single-loop circuits), living things (cell, organ, organism, classification by shared features, digestion, blood circulation, food and healthy habits, life cycles), technical objects (need, function, solution, constraint, evolution, representation, life cycle, programmable objects, algorithms), planet Earth (solar system, weather and climate, Earth activity, resources, natural risks and prevention, ecosystems). Puberty and human reproduction are left to school.
+- 168 bank questions (multiple choice, sorting, ordering) and three generators: mass conversions, electric circuits drawn in SVG ("la lampe s'allume-t-elle ?"), a robot on a grid. Missed items come back first (`p.sci`).
+- New type Éprouvette (🧪): 6 creatures in 2 lines and a 7th legendary, Atomix. Sciences added to the Velodrome subjects.
+- The Badge Fiole does not count for the Gribouille Tower: the 9 and 11 badge thresholds use the other badges.
+- Vintage 1985 room: questions now in today's CM programme removed (Moon phases, planets, volcanoes, earthquakes, closed circuit, heart, lungs, bones and muscles).
+
+## v0.21.1 (29/11/2026)
+
+**Fix: thousands of duplicate creatures.** A device still on an older version did not know the new species (Brumouille since v0.19.0, and the newer creatures): when merging the sync data it could not find them in its species list and added the same creature again at every sync. Now:
+- loading or syncing a save keeps one creature per species (best XP, nickname and accessory kept; companion, team and nap slots remapped);
+- the merge matches creatures by species first, so a species unknown to one side is never duplicated again.
+Update every iPad and iPhone to this version: a device left on an old version keeps adding duplicates on its side (they are cleaned on the updated devices at each sync).
