@@ -402,3 +402,7 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Wrong review answer: the right answer, the explanation and the lesson passage of that part. A sheet without error gives 1 coin.
 - A part is acquired with at least 3 of its last 5 review answers and the pass threshold reached. All parts acquired: the evaluation must be retaken before the next round; a failed retake starts a new cycle.
 - Leaving an evaluation in progress: 10 minutes to restart it (banner with the time left), then the game is locked (only the evaluation, its lesson, the profile switch and the adult screens). A restart begins at question 1 with a new draw. The countdown uses the last answer time, so it survives a reload.
+
+## v0.28.1 (29/11/2026)
+
+- Fix: the badge counter on the home screen counted out of 16 (the regions only). It now counts out of 18, with the Cadenas (Énigmes) and Grimoire (Lecture) badges, like the badges page.
