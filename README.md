@@ -312,3 +312,11 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - New type Blason (🛡️): 6 creatures in 2 lines and an 8th legendary, Marianix. EMC added to the Velodrome subjects.
 - The Badge Cocarde does not count for the Gribouille Tower, like the Badge Fiole.
 - Vintage 1985 civics room: questions now in today's programme removed (1789 and 1948 declarations, motto, tolerance, voting age, Parliament, government, judges, Palais-Bourbon, Élysée).
+
+## v0.23.0 (29/11/2026)
+
+**Vegetable garden, animals, and weather in the gardens.**
+
+- Garden growth follows the weather of the island (same weather as the island's land, when the weather option is on): sun = 1 step per expedition, clouds = half a step, rain = 1 step (it waters), storm = nothing grows. The garden card says which weather is slowing the plants down; steps are shown with halves (1,5/3).
+- New edible plants: salad (4 🪙, 1 expedition), carrots (5 🪙, 2), wheat (6 🪙, 2); the apple tree is edible too.
+- Animals (new part of the garden card), allowed once an edible plant has grown on the island: one place per grown edible plant, 6 at most. Hen (12 🪙, eats wheat or salad, +1 🫐), rabbit (10 🪙, carrots or salad, +1 🪙), goat (18 🪙, salad or apples, +2 🪙), cow (25 🪙, wheat, +3 XP for the companion). At each expedition on the island, each animal eats one grown edible plant it likes (the plant stays); a hungry animal brings nothing and shows 😟. Each animal adds 1 nature point; up to 4 animals show next to the island on the map. Stored in `p.eco[region].an`, kept by the sync merge.
