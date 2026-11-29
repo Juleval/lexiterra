@@ -345,3 +345,19 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 ## v0.25.1 (29/11/2026)
 
 **Fix: silent letters.** Three pairs of the Grottes Muettes gave a family word in which the silent letter is not heard: sirop / siroter, loup / louveteau, tabac / tabatière. They are removed (69 pairs left). All remaining pairs were checked: the family word starts with the whole word (dent → dentiste), except banc → banquette, tronc → tronçon and paquet → empaqueter, where the letter is heard as "qu", "ç" or "t" and is kept on purpose.
+
+## v0.25.2 (29/11/2026)
+
+**Legendaries: clearer and fairer.** The streak used to count every answer of the run, including the sprint-final calculations and the berry pause, and a festival mixed several subjects in one streak, so the legendary seemed to appear at random. Now:
+- only the questions of the subject count; sprint final and pause neither add nor reset; in a festival each subject has its own streak; subjects whose legendary is caught or already met today do not count;
+- the step bar shows "✨ n/10" (then "✨ !" once triggered) and a toast says the legendary will come at the end of the step;
+- the flight message says it comes back the next day (one encounter per subject per day), and the Codex page of each legendary explains how to meet it.
+
+## v0.25.3 (29/11/2026)
+
+**Mental calculation: questions chosen by colour of the parents' grid** (boat crossings, training, pauses, sprint finals, Velodrome, legendaries).
+- Colours as in the grid: red (at least 2 errors in the last 3 answers), yellow with an error (1 error in the last 3), "en bonne voie" ↗ (missed before, right since, not fast yet), yellow slow (~), green, not seen yet.
+- While red calculations remain: every other question is a red one (so at least 50 %), the others are yellow (any kind) or not seen yet, half and half.
+- No red left: every other question is an "en bonne voie" one, the others yellow or not seen yet.
+- Green ones only when nothing else is left. The same calculation never comes twice in a row; very easy facts (× 0, × 1…) stay rare among the ones not seen yet.
+- Big calculations off the grid (2 to 4 digits, unlocked by the drill level): 15 % of the questions, half of them among the missed ones.
