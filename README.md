@@ -415,3 +415,12 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - 4 new families: conversions (pm9), useless data (pm10), timetables and price tables (pm11), percentages / scales / speeds (pm12, Expert only).
 - French and logic unchanged in Normal and Difficile (checked against v0.28 on fixed seeds); new Expert versions: Fibonacci-like and doubling sequences, two-equation balances, 5-child grid, 4-digit codes from 0 to 9, magic squares with 2 hidden cells and no sum, calendars across two months, tables of 6/7/8/11/12/25 and primes, 3 to 5 letter shifts, 8-letter anagrams, acrostics without letter counts, and 25 new French items.
 - Notebook: names of the 4 new families.
+
+## v0.29.1 (01/12/2026)
+
+- New evaluation "Fractions : un entier + une fraction" (`ma-fractions-entiers`, Maths, 30 questions, 15 drawn), from Edgar's CM1 worksheet: decompose (13/4 = 3 + 1/4), recompose (4 + 2/3 = 14/3), decimal fractions (257/100 = 2 + 57/100, 3 + 4/10 = 3,4). Lesson in 3 parts (`pn`), so the active mode reviews part by part. Stacked fractions in questions and lesson (class `fr`).
+
+## v0.30.0 (05/12/2026)
+
+- Garden: tap a plant to select it, then "Arracher" and confirm. The spot is freed so another plant can go there. No refund; the panel says how many nature points the island loses and warns when an animal would have nothing left to eat. Each removal increments `eco[id].rm`; the sync merge now keeps the copy with more removals (`ecoPick`), then the higher `ecoScore`, so a pulled plant does not come back from another iPad.
+- Île des Énigmes: 8 new families, Difficile and Expert only (`ENI_MINLV` = 1): pm13 ages (sum and difference, parts), pm14 balances and hidden prices (substitution, two purchases), pm15 perimeters and areas (rectangle, L-shaped room), pm16 counting (outfits, menus, round-robin matches, two-digit numbers), lg8 who has what (grid logic, 3 or 4 children), lg9 race rankings (4 or 5 children, "juste après", "n'est pas premier"), fr7 charades, fr8 common word. Logic clues are generated until exactly one solution remains, then useless clues are dropped (`eniClues`).
