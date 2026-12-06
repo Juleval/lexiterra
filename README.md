@@ -420,6 +420,13 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 
 - New evaluation "Fractions : un entier + une fraction" (`ma-fractions-entiers`, Maths, 30 questions, 15 drawn), from Edgar's CM1 worksheet: decompose (13/4 = 3 + 1/4), recompose (4 + 2/3 = 14/3), decimal fractions (257/100 = 2 + 57/100, 3 + 4/10 = 3,4). Lesson in 3 parts (`pn`), so the active mode reviews part by part. Stacked fractions in questions and lesson (class `fr`).
 
+## v0.31.0 (06/12/2026)
+
+- Spelling rules: 22 rules in `ORULES`. 12 are new, each with its lesson and generator: adjectives in [eu] (-eux, except bleu; nouns in -eu), silent last letter of adjectives (found with the feminine), nouns in -eur (except beurre, heure, demeure), feminine nouns in -ie (except souris, brebis, perdrix, nuit, fourmi) and in -ue (except vertu, tribu), -oir or -oire, -il or -ille, jobs and fruit trees in -ier/-er, m before m b p, g ge gu, c or ç, s or ss. The other 10 reuse the existing zone generators and lessons (plurals, silent letter of nouns, -ée, feminine of adjectives, -ment, -er/-é/-ez, homophones, leur).
+- Mixed into the calculations: during boat crossings and the companion's pause, 1 question in N is a spelling question (`S.drill.orth`, parents' setting: off, 1 in 4, 1 in 3 by default, 1 in 2; the counter runs across trips). Never for the adult profile, never in evaluations, family challenges or the sprint final. Spelling answers do not change the island weather.
+- Adaptive choice (`orthPick`): rules to review (2 mistakes or more in the last 4 answers) weigh 7, rules in progress 3.5, the next 2 unseen rules 2.5, mastered rules 1.2 (0.4 if already seen today); never the same rule twice in a row. The first question of a rule shows the rule; every correction shows the reminder.
+- Statistics per rule in `p.orth[id]` (`n`, `ok`, `l4`, date) and per day in `p.odays`, both merged by sync (`moreN`). New page "Orthographe" (notebook and parents): counts by state, daily success curve, rules by group with their lesson and last answers, 10-question adaptive training and 8-question training on one rule.
+
 ## v0.30.0 (05/12/2026)
 
 - Garden: tap a plant to select it, then "Arracher" and confirm. The spot is freed so another plant can go there. No refund; the panel says how many nature points the island loses and warns when an animal would have nothing left to eat. Each removal increments `eco[id].rm`; the sync merge now keeps the copy with more removals (`ecoPick`), then the higher `ecoScore`, so a pulled plant does not come back from another iPad.
