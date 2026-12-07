@@ -420,6 +420,12 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 
 - New evaluation "Fractions : un entier + une fraction" (`ma-fractions-entiers`, Maths, 30 questions, 15 drawn), from Edgar's CM1 worksheet: decompose (13/4 = 3 + 1/4), recompose (4 + 2/3 = 14/3), decimal fractions (257/100 = 2 + 57/100, 3 + 4/10 = 3,4). Lesson in 3 parts (`pn`), so the active mode reviews part by part. Stacked fractions in questions and lesson (class `fr`).
 
+## v0.32.0 (07/12/2026)
+
+- New history evaluation `hist-louis14` "La monarchie absolue : Louis XIV, le Roi-Soleil": a lesson in 6 parts (a child king, an absolute king, Versailles and the court, wars and Protestants, dates, words) and 39 questions, 20 drawn at random. Listed right after the first monarchy evaluation.
+- Asking again for an evaluation already passed: in the parents' Evaluations screen, a passed evaluation shows "Redemander" with the three modes (blocking, active until 80 %, not blocking). `evReask` archives the old result in `o.hist` (last 10), keeps the jewel, resets the score, the tries and the active-mode cycle, and raises the round number `o.rn`. Selecting an already passed evaluation always starts a new round. The child's card explains why it is back.
+- Sync: the `ev` merge keeps the higher round `rn` first, then the most tries, so a new round is not overwritten by the other iPad.
+
 ## v0.31.0 (06/12/2026)
 
 - Spelling rules: 22 rules in `ORULES`. 12 are new, each with its lesson and generator: adjectives in [eu] (-eux, except bleu; nouns in -eu), silent last letter of adjectives (found with the feminine), nouns in -eur (except beurre, heure, demeure), feminine nouns in -ie (except souris, brebis, perdrix, nuit, fourmi) and in -ue (except vertu, tribu), -oir or -oire, -il or -ille, jobs and fruit trees in -ier/-er, m before m b p, g ge gu, c or ç, s or ss. The other 10 reuse the existing zone generators and lessons (plurals, silent letter of nouns, -ée, feminine of adjectives, -ment, -er/-é/-ez, homophones, leur).
