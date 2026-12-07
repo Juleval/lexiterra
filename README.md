@@ -420,6 +420,13 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 
 - New evaluation "Fractions : un entier + une fraction" (`ma-fractions-entiers`, Maths, 30 questions, 15 drawn), from Edgar's CM1 worksheet: decompose (13/4 = 3 + 1/4), recompose (4 + 2/3 = 14/3), decimal fractions (257/100 = 2 + 57/100, 3 + 4/10 = 3,4). Lesson in 3 parts (`pn`), so the active mode reviews part by part. Stacked fractions in questions and lesson (class `fr`).
 
+## v0.33.0 (07/12/2026)
+
+- Two new books in the Library (Île de la Lecture), both retold for CM1 with a glossary and questions after each chapter (comprehension and inference):
+  - `b4` "L'Île au trésor" (Robert Louis Stevenson, 1883), level Moyen, 7 chapters of about 600 words, 5 questions each. Its god is Trésorion, the golden pirate parrot.
+  - `b5` "Vingt mille lieues sous les mers" (Jules Verne, 1870), level Difficile, 8 chapters of about 650 words, 6 questions each. Its god is Nautilia, the deep-sea nautilus lady.
+- The island menu and the Temple now count books and gods from the data (5 books, 5 gods). The Badge Grimoire is still won with 3 gods awake.
+
 ## v0.32.0 (07/12/2026)
 
 - New history evaluation `hist-louis14` "La monarchie absolue : Louis XIV, le Roi-Soleil": a lesson in 6 parts (a child king, an absolute king, Versailles and the court, wars and Protestants, dates, words) and 39 questions, 20 drawn at random. Listed right after the first monarchy evaluation.
