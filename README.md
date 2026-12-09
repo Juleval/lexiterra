@@ -444,3 +444,15 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 
 - Garden: tap a plant to select it, then "Arracher" and confirm. The spot is freed so another plant can go there. No refund; the panel says how many nature points the island loses and warns when an animal would have nothing left to eat. Each removal increments `eco[id].rm`; the sync merge now keeps the copy with more removals (`ecoPick`), then the higher `ecoScore`, so a pulled plant does not come back from another iPad.
 - Île des Énigmes: 8 new families, Difficile and Expert only (`ENI_MINLV` = 1): pm13 ages (sum and difference, parts), pm14 balances and hidden prices (substitution, two purchases), pm15 perimeters and areas (rectangle, L-shaped room), pm16 counting (outfits, menus, round-robin matches, two-digit numbers), lg8 who has what (grid logic, 3 or 4 children), lg9 race rankings (4 or 5 children, "juste après", "n'est pas premier"), fr7 charades, fr8 common word. Logic clues are generated until exactly one solution remains, then useless clues are dropped (`eniClues`).
+
+## v0.33.1 (09/12/2026)
+
+- New class dictation (Day of the Dead in Mexico): 32 words added to the Sentier des Dictées.
+- The 11 words missed in the corrected dictation (célèbre, préparant, fête, joyeux, voyage, cimetière, décorer, colorés, mexicains, photos, papiers) come back more often, before the older missed words.
+
+## v0.34.0 (09/12/2026)
+
+- Evaluations: new question kind `{q, a, alts?, kw:1}`, a key word to write on the game keyboard instead of a multiple choice. 12 questions of "La monarchie : François Ier…" and 15 of "Louis XIV" are now key words (names, places, vocabulary).
+- Matching (`kwCmp`): case and a leading article are ignored; a small typo (accents, hyphen, 1 letter, 2 for words over 7 letters) still counts as a right answer, unless the answer is closer to another key word of any evaluation (Sully / Lully). Only the exact spelling earns +1 bonus point.
+- A recognised answer with a typo shows the right spelling before going on. Result page: words spelled right, bonus points, total out of (questions + key words), words to learn to spell.
+- Bonus points give coins only above the best bonus so far (`ev[id].bb`, synced with the evaluation). The diamond needs 100 % and every key word spelled right. The small revisions before playing (active mode) accept typos the same way, with the reminder.
