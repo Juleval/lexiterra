@@ -456,3 +456,7 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Matching (`kwCmp`): case and a leading article are ignored; a small typo (accents, hyphen, 1 letter, 2 for words over 7 letters) still counts as a right answer, unless the answer is closer to another key word of any evaluation (Sully / Lully). Only the exact spelling earns +1 bonus point.
 - A recognised answer with a typo shows the right spelling before going on. Result page: words spelled right, bonus points, total out of (questions + key words), words to learn to spell.
 - Bonus points give coins only above the best bonus so far (`ev[id].bb`, synced with the evaluation). The diamond needs 100 % and every key word spelled right. The small revisions before playing (active mode) accept typos the same way, with the reminder.
+
+## v0.34.1 (09/12/2026)
+
+- New class dictation "Le Machu Picchu (Pérou)" (rule é / è / e without accent): 39 words added to the Sentier des Dictées. No missed words yet.
