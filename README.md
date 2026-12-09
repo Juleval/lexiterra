@@ -460,3 +460,11 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 ## v0.34.1 (09/12/2026)
 
 - New class dictation "Le Machu Picchu (Pérou)" (rule é / è / e without accent): 39 words added to the Sentier des Dictées. No missed words yet.
+
+## v0.35.0 (09/12/2026)
+
+- New island on the map, Île de la Dictée (bottom right, `DWI`): the class dictation of the week, from `DICT_WEEK` (id, title, rule, lesson, words, `miss`, sentences with `[[word]]` gaps). To change the week, replace `DICT_WEEK`; its words also stay in `DICTW`, so they keep coming back on the Sentier des Dictées.
+- Daily challenge: 10 week words (60 % dictated, 25 % right spelling to pick, 15 % gap), in this order: words missed in class (`miss`), words to review, new words, then a few learnt ones. First challenge of the day: +2 coins. Unlimited replays.
+- Sentence dictation, open after challenges on 2 different days (always for the adult): 3 sentences, least used first; each gap is a question, the whole sentence is read aloud, earlier gaps shown, later ones hidden. First 100 %: +5 coins and the medal on the island.
+- Word chips: learnt (3 right in a row), to review, on the way, not seen, from the shared word statistics. `CURS_WEEK` now takes the week words, so cursive starts with them.
+- Progress in `p.dw[id]` (days, best score, medal), merged by sync (`dwPick`: union of days, best score). The two buttons are blocked by a blocking evaluation, like the other rounds.
