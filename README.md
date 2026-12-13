@@ -468,3 +468,10 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Sentence dictation, open after challenges on 2 different days (always for the adult): 3 sentences, least used first; each gap is a question, the whole sentence is read aloud, earlier gaps shown, later ones hidden. First 100 %: +5 coins and the medal on the island.
 - Word chips: learnt (3 right in a row), to review, on the way, not seen, from the shared word statistics. `CURS_WEEK` now takes the week words, so cursive starts with them.
 - Progress in `p.dw[id]` (days, best score, medal), merged by sync (`dwPick`: union of days, best score). The two buttons are blocked by a blocking evaluation, like the other rounds.
+
+## v0.36.0 (13/12/2026)
+
+- Idea Box (`Idées` button on the home screen, for every profile). A child picks a category (game idea, something to learn, bug, free idea), types up to 500 characters and/or draws with the Pencil or a finger (3 colours, 2 widths, eraser, undo, clear; once a Pencil has been used, finger touches are ignored on the pad). The drawing is stored as a 480 × 360 JPEG, 25 KB at most.
+- Status set by the adult: Nouvelle, Acceptée, En cours, Réalisée, Pas retenue, with a dated history. The child sees only their own ideas and their status; a red dot on the home button shows a status that changed since the last visit, and the changed ideas are highlighted. A child can delete an idea only while it is still new.
+- Adult: the `Idées (n)` button on the adult home and a card in the settings open the list of all children's ideas, with filters (to handle / all / each status, category, child) and sort by date. The adult can change the status or delete any idea.
+- Data in `p.ideas[id]` (id, cat, text, img, st, hist, t, u, del) and `p.ideasSeen`. Sync with `ideaMerge`, record by record: the latest change (`u`) wins, a deletion is kept as a tombstone for 60 days. Limits per child: 100 ideas and 40 drawings, removing the oldest done or declined ones first, never the new, accepted or in-progress ones.
