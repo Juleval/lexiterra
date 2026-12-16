@@ -484,3 +484,16 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Teacher edition, "Mes élèves suivis" (5 at most): follow-up page with the real data and the 4-week evolution, evaluation to set (mode à préparer, active, bloquante), dictation of the week (title, rule, 5 to 60 words, up to 10 sentences with `[[word]]`, preview), "Suivi coupé par la famille".
 - Pilot side: "Évaluation proposée par ton enseignante", "Dictée de ton enseignante" (`S.dwc`, replaces `DICT_WEEK`; its words go to the Sentier and to cursive; the progress of the previous dictation is kept). The sentence dictation is hidden when the dictation has no sentences.
 - Relay: `DELETE /s/<slot>`. Family and teacher service workers keep the pilot cache.
+
+
+## v0.36.0-idea (13/12/2026, parallel branch, merged in v0.38.0)
+
+- Idea Box (`Idées` button on the home screen, for every profile). A child picks a category (game idea, something to learn, bug, free idea), types up to 500 characters and/or draws with the Pencil or a finger (3 colours, 2 widths, eraser, undo, clear; once a Pencil has been used, finger touches are ignored on the pad). The drawing is stored as a 480 × 360 JPEG, 25 KB at most.
+- Status set by the adult: Nouvelle, Acceptée, En cours, Réalisée, Pas retenue, with a dated history. The child sees only their own ideas and their status; a red dot on the home button shows a status that changed since the last visit, and the changed ideas are highlighted. A child can delete an idea only while it is still new.
+- Adult: the `Idées (n)` button on the adult home and a card in the settings open the list of all children's ideas, with filters (to handle / all / each status, category, child) and sort by date. The adult can change the status or delete any idea.
+- Data in `p.ideas[id]` (id, cat, text, img, st, hist, t, u, del) and `p.ideasSeen`. Sync with `ideaMerge`, record by record: the latest change (`u`) wins, a deletion is kept as a tombstone for 60 days. Limits per child: 100 ideas and 40 drawings, removing the oldest done or declined ones first, never the new, accepted or in-progress ones.
+
+## v0.38.0 (16/12/2026)
+
+- Merge of the two v0.36.0 branches: the Idea Box (built on 13/12 from v0.35.0 in another conversation) and the teacher edition (v0.36.0) plus the pilot pupil edition (v0.37.0). Three-way merge from v0.35.0; the three conflicts resolved by hand (render redirections, NEWS, end of the script). The Idea Box news entry becomes v0.38.0.
+- Saves made with the Idea Box version keep their ideas (`p.ideas`) and progress; the Idea Box works in the three editions.
