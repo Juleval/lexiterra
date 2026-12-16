@@ -469,9 +469,10 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Word chips: learnt (3 right in a row), to review, on the way, not seen, from the shared word statistics. `CURS_WEEK` now takes the week words, so cursive starts with them.
 - Progress in `p.dw[id]` (days, best score, medal), merged by sync (`dwPick`: union of days, best score). The two buttons are blocked by a blocking evaluation, like the other rounds.
 
-## v0.36.0 (13/12/2026)
+## v0.36.0 (16/12/2026)
 
-- Idea Box (`Idées` button on the home screen, for every profile). A child picks a category (game idea, something to learn, bug, free idea), types up to 500 characters and/or draws with the Pencil or a finger (3 colours, 2 widths, eraser, undo, clear; once a Pencil has been used, finger touches are ignored on the pad). The drawing is stored as a 480 × 360 JPEG, 25 KB at most.
-- Status set by the adult: Nouvelle, Acceptée, En cours, Réalisée, Pas retenue, with a dated history. The child sees only their own ideas and their status; a red dot on the home button shows a status that changed since the last visit, and the changed ideas are highlighted. A child can delete an idea only while it is still new.
-- Adult: the `Idées (n)` button on the adult home and a card in the settings open the list of all children's ideas, with filters (to handle / all / each status, category, child) and sort by date. The adult can change the status or delete any idea.
-- Data in `p.ideas[id]` (id, cat, text, img, st, hist, t, u, del) and `p.ideasSeen`. Sync with `ideaMerge`, record by record: the latest change (`u`) wins, a deletion is kept as a tombstone for 60 days. Limits per child: 100 ideas and 40 drawings, removing the oldest done or declined ones first, never the new, accepted or in-progress ones.
+- New teacher discovery edition, built from the same source with `EDITION='teacher'` into `out/prof/` (address `…/lexiterra/prof/`), encrypted with its own code (`secrets/.pass_prof`). Own storage names (`lexiterra-prof-*`), own service worker cache and manifest ("Lexiterra Prof"), no sync. Spec: `docs/lexiterra-teacher-spec.md`.
+- Espace enseignant: guided tour (10 steps on the real screens, resumable), the game with everything open on the "Découverte" profile (adult code 0000), programme catalogue (domain texts, live counts of zones, exercise types and words, an example, 5-question sample rounds), demo pupil Lina (seed 20261216: 40 zones, 70 words learnt, 20 to review, 6 red facts, 2 evaluations, dictation days, reading), opinion form (14 criteria, remarks, pilot, draft kept, outbox when offline).
+- Relay: `POST /fb` (checked, 16 KB, 50 a day, kept 365 days), `GET /fb` and `DELETE /fb/<id>` with `Authorization: Bearer <FB_TOKEN>`.
+- Family edition: adult settings, "Avis des enseignants": list, details, delete, CSV export (UTF-8 with BOM, `;`). The token comes from `secrets/FB_TOKEN` at build time.
+- Family service worker: no longer deletes the teacher cache.
