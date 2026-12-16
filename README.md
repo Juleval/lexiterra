@@ -476,3 +476,11 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Relay: `POST /fb` (checked, 16 KB, 50 a day, kept 365 days), `GET /fb` and `DELETE /fb/<id>` with `Authorization: Bearer <FB_TOKEN>`.
 - Family edition: adult settings, "Avis des enseignants": list, details, delete, CSV export (UTF-8 with BOM, `;`). The token comes from `secrets/FB_TOKEN` at build time.
 - Family service worker: no longer deletes the teacher cache.
+
+## v0.37.0 (16/12/2026)
+
+- New pilot pupil edition, built with `EDITION='pilot'` into `out/eleve/` (address `…/lexiterra/eleve/`), own code (`secrets/.pass_pilot`), own storage names (`lexiterra-eleve-*`), own cache, sync on (its own slot, never the family one). Spec: `docs/lexiterra-pilot-spec.md`.
+- Pilot adult settings, "Suivi par l'enseignante": follow-up code `SUIVI-XXXXX-XXXXX` (10 signs, 49.5 bits) for one pupil; from the code (HKDF) come the report slot, the instructions slot and the AES key. The report (the followed profile only) is pushed at opening and after rounds, at most every 2 minutes; instructions are read at opening, when the app comes back and every 10 minutes, applied once. "Couper le suivi" deletes both slots.
+- Teacher edition, "Mes élèves suivis" (5 at most): follow-up page with the real data and the 4-week evolution, evaluation to set (mode à préparer, active, bloquante), dictation of the week (title, rule, 5 to 60 words, up to 10 sentences with `[[word]]`, preview), "Suivi coupé par la famille".
+- Pilot side: "Évaluation proposée par ton enseignante", "Dictée de ton enseignante" (`S.dwc`, replaces `DICT_WEEK`; its words go to the Sentier and to cursive; the progress of the previous dictation is kept). The sentence dictation is hidden when the dictation has no sentences.
+- Relay: `DELETE /s/<slot>`. Family and teacher service workers keep the pilot cache.
