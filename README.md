@@ -510,6 +510,13 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Mental calculation (`drillQ`): the same calculations came back too often. A simulation with 3 red facts showed one calculation asked 9 times in 40 questions: the red facts bypassed the daily limit, only the last 2 questions were excluded, half the questions were always reds even with 1 or 2 of them, and the daily counter was lost at each reload.
 - New rule: no calculation twice within 8 questions and 3 times a day at most, reds included (`DQ_GAP`, `DQ_DAY`, counted in `p.dq` so it survives a reload); share of focus questions = 10 % per focus calculation available, 50 % at most; when everything is used up, the least asked today comes back. Same simulation: 3 times at most per calculation, reds still worked first.
 
+## v0.41.0 (18/12/2026)
+
+- Two more Jules Verne books in the reading corner, CM2 / 6e level (Difficile), 12 chapters of about 500 words and 5 questions each:
+  - b8 Voyage au centre de la Terre (1864), god Géolithe.
+  - b9 De la Terre à la Lune (1865), goddess Sélénia.
+- Tests: tests/v041/t41.py (11 checks).
+
 ## v0.40.0 (17/12/2026)
 
 - Book b7 "Le Coffre du grenier", an original story (field `orig:1`: the credit line shows the author without "D'après"). Léo, 10, finds in his grandmother's attic a chest with four objects; each one is the story of a child of the family in a war, told at school level (facts named in simple words, no violent details): Jehan at the siege of Orléans, Jeanne d'Arc and the end of the Hundred Years' War (ch. 2 to 4); Pierre, drummer of the Grande Armée at Austerlitz, in Russia and at Waterloo (ch. 5 to 7); Louis and his sister Marthe, 1914, Verdun, 11 November 1918 (ch. 8 to 10); Suzanne and her friend Rachel, the yellow star, the Vél d'Hiv round-up, the Liberation, the Shoah, the Righteous Among the Nations, peace in Europe (ch. 11 and 12). 12 chapters of about 500 words, 5 questions each (comprehension and inference).
