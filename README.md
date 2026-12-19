@@ -510,6 +510,15 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Mental calculation (`drillQ`): the same calculations came back too often. A simulation with 3 red facts showed one calculation asked 9 times in 40 questions: the red facts bypassed the daily limit, only the last 2 questions were excluded, half the questions were always reds even with 1 or 2 of them, and the daily counter was lost at each reload.
 - New rule: no calculation twice within 8 questions and 3 times a day at most, reds included (`DQ_GAP`, `DQ_DAY`, counted in `p.dq` so it survives a reload); share of focus questions = 10 % per focus calculation available, 50 % at most; when everything is used up, the least asked today comes back. Same simulation: 3 times at most per calculation, reds still worked first.
 
+## Deploying from the GitHub web interface (one zip, no folders)
+
+The web upload cannot create folders (prof/, eleve/). Install github/deploy-zip.yml once as .github/workflows/deploy-zip.yml in the site repository. Then, for each release, upload lexiterra-vX.Y.Z.zip as is at the root of the repository: the workflow unzips it over the site, deletes the zip and commits, and GitHub Pages republishes. It refuses any zip that contains secrets/ or build.sh. Never upload the build kit zip: the repository is public and the file would stay in its history.
+
+## v0.41.1 (18/12/2026)
+
+- Codex fix (reported by Edgar): two newer creatures reused the keys of two older ones, so the Codex showed Plumet and Engrenor twice and lost the Vent Plumet and the Acier Engrenor. The reading pet is now Calamou and the Rouage creature is now Crantor. Saves are migrated once (key41 in norm, also applied to synced copies).
+- Tests: tests/v0411/t411.py (11 checks); tests/v039/t39.py updated for Crantor.
+
 ## v0.41.0 (18/12/2026)
 
 - Two more Jules Verne books in the reading corner, CM2 / 6e level (Difficile), 12 chapters of about 500 words and 5 questions each:
