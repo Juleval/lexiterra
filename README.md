@@ -510,6 +510,20 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Mental calculation (`drillQ`): the same calculations came back too often. A simulation with 3 red facts showed one calculation asked 9 times in 40 questions: the red facts bypassed the daily limit, only the last 2 questions were excluded, half the questions were always reds even with 1 or 2 of them, and the daily counter was lost at each reload.
 - New rule: no calculation twice within 8 questions and 3 times a day at most, reds included (`DQ_GAP`, `DQ_DAY`, counted in `p.dq` so it survives a reload); share of focus questions = 10 % per focus calculation available, 50 % at most; when everything is used up, the least asked today comes back. Same simulation: 3 times at most per calculation, reds still worked first.
 
+## v0.43.0 (19/12/2026)
+
+- Two linked original books on the world wars (field `orig:1`), CM2 / 6e level (Difficile), 12 chapters of about 400 words and 5 questions each, told at school level (facts named in simple words, no violent details). Same family, the Mermillod of Combeloup, a fictional village of the vallée de Thônes (Haute-Savoie):
+  - b10 Les Lettres du front (1914-1918): Germaine, Joseph and little Lucie; mobilisation, the Marne, the farm run by the women, letters and censorship, the Linge, leave, Verdun, mourning, munitionnettes and the Americans, the hospital and the gueules cassées, 11 November 1918, the monument aux morts. Fairy Bleuette (cornflower).
+  - b11 Le Secret de l'alpage (1939-1945): Paul and Simone, Joseph's children; the drôle de guerre, the débâcle and the exode, 18 June, Joseph prisoner, Vichy and the two zones, rationing, Hannah hidden under a false name (yellow star, Vél d'Hiv), STO and the maquis, the plateau des Glières, a search, D-Day and the liberation of Haute-Savoie, women's first vote, 8 May 1945, the Shoah and the Righteous Among the Nations. Spirit Edelvia (edelweiss).
+- Sources in tests/v043 (b10a, b10b, b11a, b11b, gen43.py, patch43.py, gods43.js). Test: tests/v043/t43b.py (11 checks). Older tests that count books or check NEWS[0] (t41, t42, t411, t43) fail on those lines only.
+
+## v0.42.1 (19/12/2026)
+
+- Bug fix: from v0.39.0, the Plateau des Formes reused the zone ids g1 to g8 of the Île des Horizons. ZONES.gN always pointed to the geometry zone, so every Horizons zone opened a geometry zone (Gare des Voyages -> Grotte des Solides, Arène des Horizons -> Lac de la Symétrie), and both islands shared p.zones.gN and p.stats.gN.
+- Geometry zones are now pf1 to pf8 (geoFor, nmbK keys pfN:..., arena questions use the key prefix). Geography keeps g1 to g8.
+- Save migration key42 (once per profile, flag k42, also run by norm on synced copies): a shared record goes to the island that left traces (geometry: nmb keys gN:, or Badge Compas for pf8; geography: hg notions of theme gN, or Badge Boussole for g5). With traces of both it is copied to both and listed in p.k42mix, shown on the parents page. nmb keys gN: are renamed pfN:. Festival zone lists that contained gN also get pfN.
+- tests/v0421/t43.py (16 checks) reproduces the bug through the interface and forbids duplicate ids (zones, regions, ZONES registry, rooms, scenes, books, creatures). tests/v039/t39.py updated to the pf ids.
+
 ## v0.42.0 (19/12/2026)
 
 - De la Terre à la Lune (b9) replaced by a long version: 20 chapters of about 1 900 words (about 4 times the old ones, 38 000 words in all), 8 questions each, level Expert (6e-5e). Sources in tests/v042 (L01-L10, add.py, gen42.py).
