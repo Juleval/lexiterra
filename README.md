@@ -510,6 +510,13 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Mental calculation (`drillQ`): the same calculations came back too often. A simulation with 3 red facts showed one calculation asked 9 times in 40 questions: the red facts bypassed the daily limit, only the last 2 questions were excluded, half the questions were always reds even with 1 or 2 of them, and the daily counter was lost at each reload.
 - New rule: no calculation twice within 8 questions and 3 times a day at most, reds included (`DQ_GAP`, `DQ_DAY`, counted in `p.dq` so it survives a reload); share of focus questions = 10 % per focus calculation available, 50 % at most; when everything is used up, the least asked today comes back. Same simulation: 3 times at most per calculation, reds still worked first.
 
+## v0.42.0 (19/12/2026)
+
+- De la Terre à la Lune (b9) replaced by a long version: 20 chapters of about 1 900 words (about 4 times the old ones, 38 000 words in all), 8 questions each, level Expert (6e-5e). Sources in tests/v042 (L01-L10, add.py, gen42.py).
+- Mid-chapter pause: chapters with a `mid` field show a bookmark box after that paragraph; its button saves the scroll position (lecQuit) and Reprendre reopens at the same place.
+- Progress migration (lecB9v2, once per profile, flag lec.b9v=2): the run of old chapters done from chapter 1 is mapped onto the new chapters (LEC_B9MAP), the god Sélénia is kept, an old reading in progress of b9 is reset.
+- Tests: tests/v042/t42.py (15 checks); tests/v041/t41.py updated.
+
 ## Deploying from the GitHub web interface (one zip, no folders)
 
 The web upload cannot create folders (prof/, eleve/). Install github/deploy-zip.yml once as .github/workflows/deploy-zip.yml in the site repository. Then, for each release, upload lexiterra-vX.Y.Z.zip as is at the root of the repository: the workflow unzips it over the site, deletes the zip and commits, and GitHub Pages republishes. It refuses any zip that contains secrets/ or build.sh. Never upload the build kit zip: the repository is public and the file would stay in its history.
