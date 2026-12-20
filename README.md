@@ -510,6 +510,17 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Mental calculation (`drillQ`): the same calculations came back too often. A simulation with 3 red facts showed one calculation asked 9 times in 40 questions: the red facts bypassed the daily limit, only the last 2 questions were excluded, half the questions were always reds even with 1 or 2 of them, and the daily counter was lost at each reload.
 - New rule: no calculation twice within 8 questions and 3 times a day at most, reds included (`DQ_GAP`, `DQ_DAY`, counted in `p.dq` so it survives a reload); share of focus questions = 10 % per focus calculation available, 50 % at most; when everything is used up, the least asked today comes back. Same simulation: 3 times at most per calculation, reds still worked first.
 
+## v0.44.0 (20/12/2026)
+
+- Garden weather (feedback from Edgar: rain grew plants as fast as sun). `GROW=[1,.6,.3,0]`: sun 1, clouds 0.6, rain 0.3, storm 0. The weather of an island follows the pupil's last 20 answers there, so good answers grow the garden faster. The garden card shows the current weather and its growth speed (`ecoWxLine`); the weather tip was rewritten. Plants keep their current growth.
+- Archipel des Nombres: the five maths islands (Mines de Cristal, Forge d'Acier, Plateau des Formes, Comptoir de Numéria, Île des Priorités) leave the world map and become one node (`ARCHI`, `archiNode`), which opens the view `archi` with its own map (`archiSvg`). Region drawing is factored into `regNode(r)`, used by both maps. Maths region pages go back to the archipelago. Region coordinates in `REGIONS` are unchanged; the sub-map has its own positions.
+- Bridges (`BRIDGES`, ring Cristal-Acier-Formes-Numéria-Priorités-Cristal): a bridge can be started when each of its islands is open and has 3 zones done; 3 paid stages (15, 20, 25 coins). Saved in `p.br[id]={st,stars,day}`.
+  - Défi du pont (run kind `pont`): 10 questions, 5 from each island (zones already done, else all its zones, through `zoneQ`). 8/10 or more earns a star, max 3 (10 coins for the first, 5 next).
+  - Passage bonus: +5 % XP per finished bridge touching the island of an expedition; +1 coin when two linked islands are played one after the other the same day (once per bridge per day, `p.brLast`).
+  - Phare des Nombres (run kind `phare`), open when the 5 bridges are finished: Amiral Infini, 20 questions (4 per island), 3 hearts. Victory: Badge Phare (`p.phare.won`), the legendary Pontifex (once) and 50 coins, then 10 coins.
+- Creature babies: a Champion (stage 4) with 1 500 XP is a Parent (`isParent`). A Parent lays an egg every 7 days (`m.egg`), the nest of the Île de la Sieste holds 3 eggs (`p.nest`). An egg hatches after 5 expeditions (`eggTick` at the end of `finishZone`) into a stage-1 creature of the parent's line (`line1`), with `m.par` = parent name; the pupil names it on the result page.
+- Spec: tests/v044/spec-v0.44.0.md and .docx. Sources: arch44.js, patch44.py. Test: tests/v044/t44.py (29 checks). Older tests that count books or check NEWS[0] fail on those lines only.
+
 ## v0.43.0 (19/12/2026)
 
 - Two linked original books on the world wars (field `orig:1`), CM2 / 6e level (Difficile), 12 chapters of about 400 words and 5 questions each, told at school level (facts named in simple words, no violent details). Same family, the Mermillod of Combeloup, a fictional village of the vallée de Thônes (Haute-Savoie):
