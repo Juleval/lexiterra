@@ -510,6 +510,12 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Mental calculation (`drillQ`): the same calculations came back too often. A simulation with 3 red facts showed one calculation asked 9 times in 40 questions: the red facts bypassed the daily limit, only the last 2 questions were excluded, half the questions were always reds even with 1 or 2 of them, and the daily counter was lost at each reload.
 - New rule: no calculation twice within 8 questions and 3 times a day at most, reds included (`DQ_GAP`, `DQ_DAY`, counted in `p.dq` so it survives a reload); share of focus questions = 10 % per focus calculation available, 50 % at most; when everything is used up, the least asked today comes back. Same simulation: 3 times at most per calculation, reds still worked first.
 
+## v0.45.1 (20/12/2026)
+
+- Geometry wording (feedback from Edgar, who read "aire" for "périmètre" in the Atelier des Formes): in every geometry question, the word périmètre is shown in orange and aire in blue (`hlGeo`, applied in `drawQ`; SVG and HTML tags untouched, other subjects untouched).
+- Corrections now show the calculation: Forge d'Acier `geo()` questions carry an `info` (kept by `mq`), for example "Le tour fait 4 côtés : 36 ÷ 4 = 9 m."; Plateau des Formes perimeter and area corrections include the numbers.
+- Test: tests/v0451/t451.py (9 checks). Source: patch451.py.
+
 ## v0.45.0 (20/12/2026)
 
 - Holiday mode: the adult page has a "Mode vacances" card (`vacCard`, `S.vac={from,to}`, end date included, hidden in the teacher edition) with a hike calendar per child. While the period is on (`vacOn`), the Sentier des Aravis appears on the world map (`hikeMap`, where the Île des Priorités used to be) and a banner on home.
