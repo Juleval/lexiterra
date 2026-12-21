@@ -510,6 +510,14 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Mental calculation (`drillQ`): the same calculations came back too often. A simulation with 3 red facts showed one calculation asked 9 times in 40 questions: the red facts bypassed the daily limit, only the last 2 questions were excluded, half the questions were always reds even with 1 or 2 of them, and the daily counter was lost at each reload.
 - New rule: no calculation twice within 8 questions and 3 times a day at most, reds included (`DQ_GAP`, `DQ_DAY`, counted in `p.dq` so it survives a reload); share of focus questions = 10 % per focus calculation available, 50 % at most; when everything is used up, the least asked today comes back. Same simulation: 3 times at most per calculation, reds still worked first.
 
+## v0.46.2 (21/12/2026)
+
+- Trades (request from Jul): every give or trade asks "Tu es sûr ?" first (`tdConfirm`, wraps tdGive, tdOffer, tdAccept, npcTrade, trNew, trAnswer, trAccept).
+- A gift between children of the same iPad is now pending (`S.gifts[].st='pend'`) until the other child accepts. If refused, the creature and the ticket go back to the giver, who is told; while pending, the giver can take it back (Reprendre). Offers can be taken back too, and a refused offer is reported to the proposer.
+- Gift by code: the friend sees Accepter / Refuser; a refused gift comes back with its ticket (`tdCheck1`, `declined` + `give`). In a swap by code, the friend can take back his answer, which reopens the code. The owner's "Annuler" button is now "Reprendre".
+- The hiker's face: an original drawing (hiker with a red bonnet), 10 moods from the average of Joie, Bonheur and Plénitude (`hkFace`, `hkLv`, `HK_MOODS`), with the 10-face scale on the trail page.
+- Tests: tests/v0462/t462.py (21 checks). v0.45 tests T20/T21 expected the old instant gift.
+
 ## v0.46.1 (21/12/2026)
 
 - Rouage creatures (feedback from Edgar, whose Crantor had 496 points and did not evolve): a stage 2 Rouage creature only evolves after an Expert escape game won at the Île des Énigmes (rule from v0.39). The team page now says so instead of "Encore 0 points"; the type tag showed "undefined Rouage" because `ICON.rouage` was missing (every type now has an icon). Any creature with enough points shows "Prêt à évoluer ! Il évoluera à la fin de ta prochaine partie." Test: tests/v0461/t461.py.
