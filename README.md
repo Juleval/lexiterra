@@ -510,6 +510,15 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Mental calculation (`drillQ`): the same calculations came back too often. A simulation with 3 red facts showed one calculation asked 9 times in 40 questions: the red facts bypassed the daily limit, only the last 2 questions were excluded, half the questions were always reds even with 1 or 2 of them, and the daily counter was lost at each reload.
 - New rule: no calculation twice within 8 questions and 3 times a day at most, reds included (`DQ_GAP`, `DQ_DAY`, counted in `p.dq` so it survives a reload); share of focus questions = 10 % per focus calculation available, 50 % at most; when everything is used up, the least asked today comes back. Same simulation: 3 times at most per calculation, reds still worked first.
 
+## v0.46.0 (21/12/2026)
+
+- Holiday calendar: the parents page stores several periods (`S.vacs=[{id,from,to,name}]`, about 16 weeks a year, zone C entered by hand), with add and delete, overlap and reversed dates refused. Holiday mode turns on and off by itself (`vacCur`, `vacOn`). The v0.45 single period (`S.vac`) is migrated on load. Sync: the newest list wins (`S.vacts`).
+- 12 named trails around Passy, Aravis and Mont-Blanc (`HK_PLACES`: Lac de Passy, Lac Vert, Chalets de Varan, Désert de Platé, Lac d'Anterne, Col des Aravis, Lac des Confins, Lac de Lessy, Lac Bénit, Mont Joly, Aiguillette des Houches, Lac Blanc), each with 8 waypoints. One trail per holiday day, in turn: `hkTrailOf(d)` counts the holiday days of the school year before `d`, so 12 holiday days walk the 12 trails and a skipped day does not shift the rotation. A walked day keeps its trail (`days[d].s`). The route seed includes the trail.
+- The three v0.45 trails become levels (Facile, Moyen, Difficile), same rules.
+- Hike logbook (view `carnet`, from the trail page, the result page and the parents page): school year (1 Sept to 31 Aug), outings, wins, holiday periods with days done, 12 trail stamps (`p.hk.stamps`, first win date). The 12 stamps give the Grand randonneur badge (+50 coins, once). Sync: union of hike days, earliest stamp.
+- The 3-day rule only counts days inside the current period.
+- Spec: docs/lexiterra-v046-spec.md/.docx. Tests: tests/v046/t46.py (23 checks).
+
 ## v0.45.2 (20/12/2026)
 
 - Codex legendary counter (feedback from Edgar): it counted only the 8 subject legendaries (`MATS[*].leg`) and missed Pontifex (v0.44.0). It now counts every legendary species in `SPL` (group 3): x/9. Test: tests/v0452/t452.py.
