@@ -510,6 +510,24 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Mental calculation (`drillQ`): the same calculations came back too often. A simulation with 3 red facts showed one calculation asked 9 times in 40 questions: the red facts bypassed the daily limit, only the last 2 questions were excluded, half the questions were always reds even with 1 or 2 of them, and the daily counter was lost at each reload.
 - New rule: no calculation twice within 8 questions and 3 times a day at most, reds included (`DQ_GAP`, `DQ_DAY`, counted in `p.dq` so it survives a reload); share of focus questions = 10 % per focus calculation available, 50 % at most; when everything is used up, the least asked today comes back. Same simulation: 3 times at most per calculation, reds still worked first.
 
+## v0.47.0 (22/12/2026), Edgar's ideas and the 50 legendaries
+
+- **50 legendaries this year:** 25 species, each as a male ♂ and a female ♀.
+  - 16 new species (two more per subject) arrive in 4 waves: 22/12/2026, 06/02/2027, 03/04/2027 and 01/06/2027. Before its date, a legendary shows as a silhouette with its date in the Codex.
+  - Each legendary is unique in a family (all the children of the iPad and of the synced iPads). Ten right answers in a row bring a legendary of the subject that the family does not hold yet, and the male and the female are met separately.
+  - The legendaries already owned got a sex, and nothing was lost.
+  - The second Pontifex comes from a new win against the Amiral Infini, at least 7 days after the first.
+- **Legendary trades:** with the children of the family and with friends by code, never with the hikers.
+  - The trade page and the confirmation say clearly that a legendary given away is gone.
+  - A friend's family that already holds the same legendary cannot receive it.
+  - Suggested by Edgar.
+- **Family trades across iPads:** gifts and offers travel through the family sync.
+  - When two iPads decide differently before syncing, the earlier action wins, and a creature never exists twice.
+  - Creatures that leave get an id, and a creature that comes back is no longer hidden by an older tombstone.
+- **Petit cours:** before an expedition, the zone rule and 3 solved examples taken from the zone's own questions. +15 XP for the companion at the end of the trip, once per day per zone. Suggested by Edgar.
+- **Spectacle des Petits Lettrés:** at the first success of a chapter, up to 3 Lettrés put on a show, and each creature of the team earns 3 XP per performer. Suggested by Edgar.
+- **Copy:** the text of an idea can be selected and copied; parents can copy the filtered list. Trade pickers have a search field by name.
+
 ## v0.46.2 (21/12/2026)
 
 - Trades (request from Jul): every give or trade asks "Tu es sûr ?" first (`tdConfirm`, wraps tdGive, tdOffer, tdAccept, npcTrade, trNew, trAnswer, trAccept).
