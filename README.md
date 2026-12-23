@@ -510,6 +510,14 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Mental calculation (`drillQ`): the same calculations came back too often. A simulation with 3 red facts showed one calculation asked 9 times in 40 questions: the red facts bypassed the daily limit, only the last 2 questions were excluded, half the questions were always reds even with 1 or 2 of them, and the daily counter was lost at each reload.
 - New rule: no calculation twice within 8 questions and 3 times a day at most, reds included (`DQ_GAP`, `DQ_DAY`, counted in `p.dq` so it survives a reload); share of focus questions = 10 % per focus calculation available, 50 % at most; when everything is used up, the least asked today comes back. Same simulation: 3 times at most per calculation, reds still worked first.
 
+## v0.47.1 (23/12/2026), the winter surprise
+
+- **24 December:** a teaser on the home page, with one small calculation. Nothing opens before the 25th.
+- **25 December to 3 January:** a tree with one gift a day. Each gift opens with a CM1 question; a wrong answer gives a hint and costs nothing. The gift of the 25th opens without a question.
+- A missed gift stays under the tree until 10 January. After that the tree is put away.
+- **Adult page:** a note for each child, shown inside the gift of the 25th.
+- Family edition only. The gifts already opened and the note follow the family sync.
+
 ## v0.47.0 (22/12/2026), Edgar's ideas and the 50 legendaries
 
 - **50 legendaries this year:** 25 species, each as a male ♂ and a female ♀.
