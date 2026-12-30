@@ -510,6 +510,14 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Mental calculation (`drillQ`): the same calculations came back too often. A simulation with 3 red facts showed one calculation asked 9 times in 40 questions: the red facts bypassed the daily limit, only the last 2 questions were excluded, half the questions were always reds even with 1 or 2 of them, and the daily counter was lost at each reload.
 - New rule: no calculation twice within 8 questions and 3 times a day at most, reds included (`DQ_GAP`, `DQ_DAY`, counted in `p.dq` so it survives a reload); share of focus questions = 10 % per focus calculation available, 50 % at most; when everything is used up, the least asked today comes back. Same simulation: 3 times at most per calculation, reds still worked first.
 
+## v0.48.0 (30/12/2026), New Year
+
+- **31 December, the 12 strokes of midnight:** 12 questions from all the open subjects, the zones the child finds hard first. Each question settled lights one hour of the clock and prepares a rocket. A wrong answer costs nothing: the question comes back at the end (twice at most). Leaving keeps the hours already lit.
+- **1 January, the fireworks:** the 12 rockets, then 2027 in the sky, watched by the child's team. +25 coins once. The clock and the fireworks stay open until 10 January.
+- **2026 album:** 5 pages with the child's own numbers, frozen on 31 December (or at the first opening in 2027). Open until 31 January.
+- **Resolutions:** the child chooses 3 goals out of 9 for January and the game follows them. +30 coins for each goal kept, +2 trade tickets for the three.
+- Family edition only. All of it follows the family sync.
+
 ## v0.47.1 (23/12/2026), the winter surprise
 
 - **24 December:** a teaser on the home page, with one small calculation. Nothing opens before the 25th.
