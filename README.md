@@ -510,6 +510,13 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Mental calculation (`drillQ`): the same calculations came back too often. A simulation with 3 red facts showed one calculation asked 9 times in 40 questions: the red facts bypassed the daily limit, only the last 2 questions were excluded, half the questions were always reds even with 1 or 2 of them, and the daily counter was lost at each reload.
 - New rule: no calculation twice within 8 questions and 3 times a day at most, reds included (`DQ_GAP`, `DQ_DAY`, counted in `p.dq` so it survives a reload); share of focus questions = 10 % per focus calculation available, 50 % at most; when everything is used up, the least asked today comes back. Same simulation: 3 times at most per calculation, reds still worked first.
 
+## v0.51.0 (31/12/2026)
+
+- Report cards: a 2026 report for the parents (adult settings) and one for the child (Mon carnet), then one report every month with the progress since the previous one.
+- Subjects, strengths, priorities with the zone to practise, reading, spelling, calculation, geometry, assessments, and a short appreciation computed from the figures. Print, PDF or copy as text for the parents.
+- A subject with fewer than 20 questions gets no level.
+- One more book in the reading advice.
+
 ## v0.50.0 (31/12/2026), the book chosen by the reader
 
 - **New book, Les Légendes du Mont-Blanc:** an original story in 12 long chapters (about 10,000 words, literary French with a glossary) and 72 questions. Seven legends hide a puzzle that the reader can solve before the heroes.
