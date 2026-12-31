@@ -510,6 +510,13 @@ Update every iPad and iPhone to this version: a device left on an old version ke
 - Mental calculation (`drillQ`): the same calculations came back too often. A simulation with 3 red facts showed one calculation asked 9 times in 40 questions: the red facts bypassed the daily limit, only the last 2 questions were excluded, half the questions were always reds even with 1 or 2 of them, and the daily counter was lost at each reload.
 - New rule: no calculation twice within 8 questions and 3 times a day at most, reds included (`DQ_GAP`, `DQ_DAY`, counted in `p.dq` so it survives a reload); share of focus questions = 10 % per focus calculation available, 50 % at most; when everything is used up, the least asked today comes back. Same simulation: 3 times at most per calculation, reds still worked first.
 
+## v0.50.0 (31/12/2026), the book chosen by the reader
+
+- **New book, Les Légendes du Mont-Blanc:** an original story in 12 long chapters (about 10,000 words, literary French with a glossary) and 72 questions. Seven legends hide a puzzle that the reader can solve before the heroes.
+- The geography and the history (the landslides of the Fiz, Donati's visit, the glaciers, the first ascent) follow real facts; the characters and the legends are invented or freely inspired by Savoyard folklore.
+- **New guardian:** Cimeraude, a small wyvern, wakes up at the end of the book.
+- **Reader's quiz:** when the chosen book is in the game, the quiz page opens it. The vote goes on for the next one.
+
 ## v0.49.0 (30/12/2026), the set square, the ruler and the reader's quiz
 
 - **Geometry, 3 new zones** on the Plateau des Formes: positions on a grid, vocabulary and coding, perpendicular and parallel lines. They do not change the arena or the badge.
